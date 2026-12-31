@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Palette: ink on warm paper, diff colors as the only accents. */
+:root {
+  --paper: #f4f0e8;
+  --paper-2: #ebe5d8;
+  --ink: #1c1a17;
+  --ink-2: #5c574e;
+  --rule: #cfc7b8;
+  --added: #2f7a4b;
+  --removed: #b2452e;
+  --marker: #f3d55b;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151412;
+    --paper-2: #1e1c19;
+    --ink: #ece6da;
+    --ink-2: #9c9587;
+    --rule: #3a3631;
+    --added: #6cc28a;
+    --removed: #e0775f;
+    --marker: #5a4a12;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #151412;
+  --paper-2: #1e1c19;
+  --ink: #ece6da;
+  --ink-2: #9c9587;
+  --rule: #3a3631;
+  --added: #6cc28a;
+  --removed: #e0775f;
+  --marker: #5a4a12;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-rule: var(--rule);
+  --color-added: var(--added);
+  --color-removed: var(--removed);
+  --color-marker: var(--marker);
+
+  --font-display: var(--font-instrument-serif);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--marker);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--added);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
