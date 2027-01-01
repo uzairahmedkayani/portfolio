@@ -2,7 +2,18 @@
 
 Every fact on the site comes from this file. `src/data/*.ts` mirrors it in typed form, so update this first and the data files second.
 
-**Sources (fetched 2026-12-31):** GitHub profile, profile README and public repos at [github.com/uzairahmedkayani](https://github.com/uzairahmedkayani). LinkedIn ([linkedin.com/in/uzairahmedkayani](https://www.linkedin.com/in/uzairahmedkayani/)) blocks automated access, so anything marked `TODO(linkedin)` still has to be copied over by hand.
+**Sources:**
+- [Portfolio Plan — Frontend Developer](https://claude.ai/artifact/14tbGSgzDojF9aFGk6ivJZ) (6 Dec 2026): positioning, page structure, copy, education.
+- GitHub profile, profile README and public repos at [github.com/uzairahmedkayani](https://github.com/uzairahmedkayani) (fetched 2026-12-31): everything in the reference section.
+- LinkedIn ([linkedin.com/in/uzairahmedkayani](https://www.linkedin.com/in/uzairahmedkayani/)) blocks automated access, so anything marked `TODO(linkedin)` still has to be copied over by hand.
+
+## Rules for version 1
+
+- **Types of work, not projects.** The job work was for clients abroad. Never show product names, client names, screenshots, recordings, links, source code, internal URLs or client designs from the job, and never claim credit for specific client features or tasks.
+- **No projects section.** Add one when there are personal projects to show.
+- **No separate Skills, Experience, Approach, testimonials, blog or services sections.** Tools appear as chips next to the work that used them. No skill bars, percentages or star ratings.
+- **Title is "Frontend Developer".** Avoid "Full-stack", "UI/UX Designer" or slash titles in the hero.
+- Everything below "Reference" stays off the site in version 1.
 
 ---
 
@@ -12,52 +23,116 @@ Every fact on the site comes from this file. `src/data/*.ts` mirrors it in typed
 |---|---|
 | Name | Uzair Ahmed Kayani |
 | Short name | Uzair |
-| Role | Software Engineer I |
+| Primary title | Frontend Developer |
+| Supporting title | Software Engineer |
+| Job title at Uforia | `TODO`: confirm exact title and dates (previously listed as Software Engineer I) |
 | Company | Uforia Infotech Solutions |
 | Location | Islamabad, Pakistan (PKT, UTC+5, `Asia/Karachi`) |
-| Focus | Frontend engineering, mostly React |
-| Package name (site concept) | `uzair-ahmed-kayani` |
-| Current version (site concept) | `2.0.0` |
-| Headline | `TODO(linkedin)`. Draft: "Frontend engineer building React apps at Uforia Infotech Solutions." |
+| Availability | `TODO`: remote or on-site, role types, start date |
 | Email | `TODO` |
 | GitHub | https://github.com/uzairahmedkayani |
 | LinkedIn | https://www.linkedin.com/in/uzairahmedkayani/ |
-| Resume | `TODO`: drop the PDF at `public/resume.pdf` |
+| Resume | `TODO`: drop the PDF at `public/resume.pdf`, served at `/resume.pdf` |
 
-## About
+**Core message:** I build the interactive, canvas-based parts of web apps, and my eye for design makes them easier to use.
 
-`TODO(linkedin)`: replace with the LinkedIn About section. Draft written from GitHub activity:
-
-> I'm a frontend engineer in Islamabad. I work as a Software Engineer I at Uforia Infotech Solutions, where I started as a trainee.
->
-> Most of what I build is in React. That ranges from small state-management exercises to a design editor on top of Fabric.js and a recipe generator that runs on Gemini. I like knowing what happens on the other side of the API too, so a lot of my projects ship with an Express backend.
->
-> I write my code in PhpStorm and WebStorm, and I'm happiest when a UI feels obvious to use.
+**Audience (to confirm):** engineering hiring managers first, recruiters second, clients third.
 
 ---
 
-## Release map (experience and education)
+## Page order
 
-The site's "Releases" section shows career history as version tags, newest first. Dates still need confirming from LinkedIn.
+1. **Header and nav:** name; links to Development, Education, Contact; Résumé button
+2. **Hero:** who and what
+3. **Development:** the kinds of work I do (the largest section, but short)
+4. **Education and certifications**
+5. **Contact and footer**
 
-### v2.0.0 · `latest` — Software Engineer I, Uforia Infotech Solutions
+## Hero
+
+- **Name:** Uzair Ahmed Kayani
+- **Title:** Frontend Developer
+- **Headline:** `TODO`: pick one of the two drafts
+  - "I build canvas-based web apps that people design inside."
+  - "Frontend developer for interactive, canvas-based interfaces, with a designer's eye for usability."
+- **Supporting line (draft):** "Working on canvas-based products with Vue.js at Uforia Infotech Solutions. Software Engineering graduate, CUST."
+- **Meta line:** Islamabad, Pakistan, plus availability (`TODO`)
+- **Primary action:** "Email me" (mail link plus a copy-email button)
+- **Secondary actions:** résumé PDF, LinkedIn, GitHub
+- **In-page action:** go to the Development section
+
+## Development
+
+**Intro:** "Here's the kind of work I do at Uforia Infotech Solutions."
+
+`TODO`: decide whether the intro should say this is client work or stay general.
+
+### 1. Canvas-based interfaces
+- **Copy:** "I've worked on several canvas-based products with Vue.js and Moveable/Selecto: interfaces where people click, drag, resize and arrange things on a canvas."
+- **Chips:** Vue.js, JavaScript, Moveable/Selecto
+
+### 2. Shopify theme development
+- **Copy:** "I've also done some custom Shopify theme development in Liquid."
+- **Chips:** Shopify, Liquid, HTML, CSS
+
+### 3. Design and usability
+- **Copy:** "I have an eye for design and usability, and I back it with the Google UX Design Certificate."
+- **Chips:** Figma, wireframing, prototyping
+
+## Education and certifications
+
+### Education
+- **Degree:** BS Software Engineering
+- **Institution:** CUST
+- **Result:** CGPA 3.82/4.00, top 10% of the batch
+- **When:** `TODO`
+
+### Certifications
+Three to five in total, each with issuer, year and a verification link.
+
+| Certificate | Issuer | Year | Verify |
+|---|---|---|---|
+| Google UX Design Certificate | Google | `TODO` | `TODO` |
+| `TODO`: pick two to four more | | | |
+
+## Contact
+
+- **Invitation line:** `TODO`
+- **Email:** `TODO` (shown as text, with a mail link and a copy button)
+- **LinkedIn:** https://www.linkedin.com/in/uzairahmedkayani/
+- **GitHub:** https://github.com/uzairahmedkayani
+- **Resume:** `/resume.pdf`
+- **Location and time zone:** Islamabad, Pakistan (PKT, UTC+5)
+
+## SEO
+
+- **Title:** Uzair Ahmed Kayani — Frontend Developer
+- **Description:** `TODO`, about 150 characters
+- **Person structured data:** name, job title, alumni of CUST, GitHub and LinkedIn links
+- **Domain:** `TODO`
+
+---
+
+# Reference: not on the site in version 1
+
+Facts collected earlier, mostly from GitHub, kept for the résumé and for later versions.
+
+## Career history
+
+Dates still need confirming from LinkedIn.
+
+### Software Engineer I, Uforia Infotech Solutions
 - **Where:** Islamabad
 - **When:** `TODO(linkedin)` → present
 - **Type:** `TODO(linkedin)` (full-time?)
 - **Added:** `TODO(linkedin)`: responsibilities and what you've shipped at work
 - **Changed:** Promoted from trainee to Software Engineer I
 
-### v1.0.0 — Software Engineer Trainee, Uforia Infotech Solutions
+### Software Engineer Trainee, Uforia Infotech Solutions
 - **Where:** Islamabad
 - **When:** `TODO(linkedin)`. GitHub puts trainee work around Oct 2025.
 - **Added:** Built a Canva-style design editor in React with Fabric.js and Redux Toolkit as an assigned training project (see Projects)
 - **Added:** `TODO(linkedin)`: anything else from the traineeship
-
-### v0.x — Education
-- **Degree:** `TODO(linkedin)`
-- **Institution:** `TODO(linkedin)`
-- **When:** `TODO(linkedin)`
-- **Notes:** Coursework projects on GitHub from June 2023 cover machine learning (SMOTE for imbalanced data) and a Prolog expert system, which suggests a computer science degree. Confirm before publishing.
 
 ### Other LinkedIn sections
 - **Certifications:** `TODO(linkedin)`
@@ -67,9 +142,9 @@ The site's "Releases" section shows career history as version tags, newest first
 
 ---
 
-## Projects ("Shipped")
+## GitHub projects
 
-Ordered as they should appear. Dates are when the GitHub repo was created.
+Dates are when the GitHub repo was created.
 
 ### Featured
 
@@ -132,7 +207,7 @@ Ordered as they should appear. Dates are when the GitHub repo was created.
 - **Pitch:** Landing page for a fictional store called Ronin.
 - **Stack:** HTML, CSS, Bootstrap
 
-### Archive (exercises and coursework; show as a compact list, if at all)
+### Archive (exercises and coursework)
 
 | Project | When | Stack | Repo |
 |---|---|---|---|
@@ -147,11 +222,11 @@ Ordered as they should appear. Dates are when the GitHub repo was created.
 
 ---
 
-## Skills ("dependencies")
+## Skills
 
-From the GitHub profile README, plus libraries that show up in the repos. The "Where it shows up" column is the only qualifier the site should use: no percentages, no proficiency bars.
+From the GitHub profile README, plus libraries that show up in the repos.
 
-### dependencies (used to build things)
+### Used to build things
 
 | Skill | Where it shows up |
 |---|---|
@@ -171,19 +246,10 @@ From the GitHub profile README, plus libraries that show up in the repos. The "W
 | JWT auth | Student Portal |
 | Gemini API | FridgeGPT |
 
-### devDependencies (tools)
+### Tools
 
 Git, GitHub, npm, Yarn, Vite, Jest, Postman, Figma, WordPress, VS Code, Visual Studio, PhpStorm, WebStorm
 
-### peerDependencies (other languages)
+### Other languages
 
 C++, C, C#, Java, Python, Prolog (coursework)
-
----
-
-## Contact ("Open an issue")
-
-- Email: `TODO`
-- GitHub: https://github.com/uzairahmedkayani
-- LinkedIn: https://www.linkedin.com/in/uzairahmedkayani/
-- Open to: `TODO` (e.g. frontend roles, freelance work)
