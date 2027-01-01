@@ -117,8 +117,8 @@ Colour values are starting points to check in the browser, not final.
 
 ## Status
 
-- Done: every section, the nav, layers rail, mobile menu, selection frame, reveals, icon and metadata. Checked in Chrome at all five widths.
+- Done: every section, the nav, layers rail, mobile menu, selection frame, reveals, custom cursor, icon and metadata. Checked in Chrome at all five widths.
 - Values still `null` in `src/data/` are `TODO` in PORTFOLIO.md: email, résumé, availability, certificate year and link. Their buttons and lines appear once filled in.
 - The hero headline is the first of two drafts. Confirm it in PORTFOLIO.md.
-- Not built yet: custom cursor, social image, and the sitemap, robots file and canonical URL (these need a domain).
+- Not built yet: social image, and the sitemap, robots file and canonical URL (these need a domain).
 - Initial JavaScript is about 136KB gzipped, over the 100KB target. Most of it is Next.js and React.
