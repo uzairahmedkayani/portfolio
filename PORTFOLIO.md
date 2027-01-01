@@ -52,7 +52,7 @@ Every fact on the site comes from this file. `src/data/*.ts` mirrors it in typed
 
 - **Name:** Uzair Ahmed Kayani
 - **Title:** Frontend Developer
-- **Headline:** `TODO`: pick one of the two drafts
+- **Headline:** the first draft is on the site for now. `TODO`: confirm or switch
   - "I build canvas-based web apps that people design inside."
   - "Frontend developer for interactive, canvas-based interfaces, with a designer's eye for usability."
 - **Supporting line (draft):** "Working on canvas-based products with Vue.js at Uforia Infotech Solutions. Software Engineering graduate, CUST."
@@ -107,7 +107,7 @@ Three to five in total, each with issuer, year and a verification link.
 ## SEO
 
 - **Title:** Uzair Ahmed Kayani — Frontend Developer
-- **Description:** `TODO`, about 150 characters
+- **Description (draft):** "Frontend developer in Islamabad working on canvas-based web apps with Vue.js at Uforia Infotech Solutions. Software Engineering graduate, CUST."
 - **Person structured data:** name, job title, alumni of CUST, GitHub and LinkedIn links
 - **Domain:** `TODO`
 

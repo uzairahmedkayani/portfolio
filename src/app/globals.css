@@ -1,73 +1,181 @@
 @import "tailwindcss";
 
-/* Palette: ink on warm paper, diff colors as the only accents. */
 :root {
-  --paper: #f4f0e8;
-  --paper-2: #ebe5d8;
-  --ink: #1c1a17;
-  --ink-2: #5c574e;
-  --rule: #cfc7b8;
-  --added: #2f7a4b;
-  --removed: #b2452e;
-  --marker: #f3d55b;
-  color-scheme: light;
-}
+  --canvas: #0e0f11;
+  --surface: #15171a;
+  --surface-2: #1c1f23;
+  --line: #2a2e34;
+  --ink: #ecedee;
+  --ink-2: #9ba1a9;
+  --select: #7c8cff;
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #151412;
-    --paper-2: #1e1c19;
-    --ink: #ece6da;
-    --ink-2: #9c9587;
-    --rule: #3a3631;
-    --added: #6cc28a;
-    --removed: #e0775f;
-    --marker: #5a4a12;
-    color-scheme: dark;
-  }
-}
+  --fast: 140ms;
+  --base: 220ms;
+  --reveal: 450ms;
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-:root[data-theme="dark"] {
-  --paper: #151412;
-  --paper-2: #1e1c19;
-  --ink: #ece6da;
-  --ink-2: #9c9587;
-  --rule: #3a3631;
-  --added: #6cc28a;
-  --removed: #e0775f;
-  --marker: #5a4a12;
   color-scheme: dark;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
-  --color-rule: var(--rule);
-  --color-added: var(--added);
-  --color-removed: var(--removed);
-  --color-marker: var(--marker);
+  --color-select: var(--select);
 
-  --font-display: var(--font-instrument-serif);
-  --font-sans: var(--font-plex-sans);
-  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
 }
 
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
+@layer base {
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-geist), system-ui, sans-serif;
+  }
+
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--select);
+    color: var(--canvas);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--select);
+    outline-offset: 2px;
+  }
 }
 
-::selection {
-  background: var(--marker);
-  color: var(--ink);
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    padding-inline: 1.125rem;
+    cursor: pointer;
+  }
+
+  .button-primary {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--canvas);
+  }
+
+  /* Selection frame: a 1px outline plus four corner handles, drawn in one pseudo-element. */
+  .selectable {
+    position: relative;
+  }
+
+  .selectable::after {
+    --handle: linear-gradient(var(--select), var(--select));
+    content: "";
+    position: absolute;
+    inset: -6px;
+    pointer-events: none;
+    opacity: 0;
+    background:
+      var(--handle) 0 0 / 5px 5px,
+      var(--handle) 100% 0 / 5px 5px,
+      var(--handle) 0 100% / 5px 5px,
+      var(--handle) 100% 100% / 5px 5px;
+    background-repeat: no-repeat;
+    outline: 1px solid var(--select);
+    outline-offset: -3px;
+    transition: opacity var(--fast) var(--ease-enter);
+  }
+
+  .selectable:focus-visible::after {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .selectable:hover::after {
+      opacity: 1;
+    }
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 20;
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 0.75rem 1rem;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
+  }
+
+  .menu {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    flex-direction: column;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0 clamp(1.25rem, 4vw, 3rem) 2rem;
+    overflow-y: auto;
+  }
+
+  .menu[open] {
+    display: flex;
+    animation: menu-in var(--base) var(--ease-enter);
+  }
+
+  [data-reveal] > * {
+    transition:
+      opacity var(--reveal) var(--ease-enter),
+      transform var(--reveal) var(--ease-enter);
+  }
+
+  [data-reveal="waiting"] > * {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  [data-reveal="shown"] > :nth-child(2) {
+    transition-delay: 70ms;
+  }
+
+  [data-reveal="shown"] > :nth-child(3) {
+    transition-delay: 140ms;
+  }
 }
 
-:focus-visible {
-  outline: 2px solid var(--added);
-  outline-offset: 3px;
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -76,6 +184,5 @@ body {
   *::after {
     animation: none !important;
     transition: none !important;
-    scroll-behavior: auto !important;
   }
 }
